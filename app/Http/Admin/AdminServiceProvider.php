@@ -17,7 +17,6 @@ final class AdminServiceProvider extends AggregateServiceProvider
         \Publishing\PublishingServiceProvider::class,
         \Scheduling\SchedulingServiceProvider::class,
 
-        \App\Http\RouteServiceProvider::class,
         \BladeUI\Icons\BladeIconsServiceProvider::class,
         \BladeUI\Heroicons\BladeHeroiconsServiceProvider::class,
         \Kirschbaum\PowerJoins\PowerJoinsServiceProvider::class,
@@ -28,9 +27,11 @@ final class AdminServiceProvider extends AggregateServiceProvider
         \Filament\Notifications\NotificationsServiceProvider::class,
         \Filament\Support\SupportServiceProvider::class,
         \Filament\Tables\TablesServiceProvider::class,
-        \Filament\Widgets\WidgetsServiceProvider::class,
         \Livewire\LivewireServiceProvider::class,
+        \Filament\Widgets\WidgetsServiceProvider::class,
         \RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider::class,
         \ShuvroRoy\FilamentSpatieLaravelHealth\FilamentSpatieLaravelHealthServiceProvider::class,
+        
+        \App\Http\RouteServiceProvider::class,
     ];
 }
