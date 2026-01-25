@@ -31,7 +31,7 @@ final class AdminServiceProvider extends AggregateServiceProvider
         \Filament\Widgets\WidgetsServiceProvider::class,
         \RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider::class,
         \ShuvroRoy\FilamentSpatieLaravelHealth\FilamentSpatieLaravelHealthServiceProvider::class,
-        
+
         \App\Http\RouteServiceProvider::class,
     ];
 }
