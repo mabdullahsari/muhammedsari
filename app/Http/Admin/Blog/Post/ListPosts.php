@@ -3,7 +3,7 @@
 namespace App\Http\Admin\Blog\Post;
 
 use App\Http\Admin\Blog\DatabaseBackup;
-use Filament\Pages\Actions\CreateAction;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 final class ListPosts extends ListRecords

@@ -17,7 +17,7 @@ final class GeneratePreview extends Command
 
     public function handle(Previewer $preview): int
     {
-        $text = $this->input(
+        $text = $this->askValidated(
             message: 'Provide some text:',
             rules: ['required', 'string', 'min:2', 'max:100'],
             name: 'text',

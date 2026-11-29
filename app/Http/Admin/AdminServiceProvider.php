@@ -25,6 +25,8 @@ final class AdminServiceProvider extends AggregateServiceProvider
         \Filament\Forms\FormsServiceProvider::class,
         \Filament\Infolists\InfolistsServiceProvider::class,
         \Filament\Notifications\NotificationsServiceProvider::class,
+        \Filament\QueryBuilder\QueryBuilderServiceProvider::class,
+        \Filament\Schemas\SchemasServiceProvider::class,
         \Filament\Support\SupportServiceProvider::class,
         \Filament\Tables\TablesServiceProvider::class,
         \Livewire\LivewireServiceProvider::class,

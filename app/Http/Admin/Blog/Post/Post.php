@@ -3,14 +3,14 @@
 namespace App\Http\Admin\Blog\Post;
 
 use Blogging\PostState;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -22,20 +22,20 @@ final class Post extends Resource
 {
     protected static ?string $model = \Blogging\Post::class;
 
-    protected static ?string $navigationGroup = 'Blog';
+    protected static string|\UnitEnum|null $navigationGroup = 'Blog';
 
-    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-newspaper';
 
     protected static ?int $navigationSort = 0;
 
     protected static ?string $slug = 'blog/posts';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema([
+        return $schema->components([
             TextInput::make('title')
                 ->columnSpan(['default' => 2, 'lg' => 1])
-                ->reactive()
+                ->live()
                 ->debounce()
                 ->required()
                 ->afterStateUpdated(fn ($record, $set, $state) => ! $record?->isPublished() && $set('slug', Str::slug($state))),
@@ -68,15 +68,16 @@ final class Post extends Resource
         return $table->columns([
             TextColumn::make('id')->label('#'),
             TextColumn::make('title')->searchable(),
-            TextColumn::make('state')->badge()->colors([
-                'primary' => static fn ($state) => PostState::Draft->equals($state),
-                'success' => static fn ($state) => PostState::Published->equals($state),
-            ]),
+            TextColumn::make('state')->badge()->color(static fn ($state) => match (true) {
+                PostState::Draft->equals($state) => 'primary',
+                PostState::Published->equals($state) => 'success',
+                default => null,
+            }),
             TextColumn::make('created_at')
                 ->label('Created on')
                 ->sortable()
                 ->dateTime('F jS, Y', $user->timezone),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make(),
             PublishBlogPost::make()->visible(fn ($record) => $record->isPublishable()),
             ViewPost::make(),

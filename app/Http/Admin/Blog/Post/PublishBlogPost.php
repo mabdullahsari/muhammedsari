@@ -4,7 +4,7 @@ namespace App\Http\Admin\Blog\Post;
 
 use Blogging\Contract\PublishPost;
 use Blogging\Post;
-use Filament\Tables\Actions\Action;
+use Filament\Actions\Action;
 use Illuminate\Support\Facades\Bus;
 
 final class PublishBlogPost extends Action
@@ -28,7 +28,7 @@ final class PublishBlogPost extends Action
 
         $this->modalHeading('Publish post');
 
-        $this->modalButton('Publish');
+        $this->modalSubmitActionLabel('Publish');
 
         $this->successNotificationTitle('Post published 🚀');
 

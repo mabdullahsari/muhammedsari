@@ -2,7 +2,7 @@
 
 namespace App\Http\Admin\Contact\ContactForm;
 
-use Filament\Tables\Actions\Action;
+use Filament\Actions\Action;
 
 final class Reply extends Action
 {

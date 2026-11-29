@@ -15,7 +15,7 @@ final class PublishBlogPost extends Command
 
     public function handle(): int
     {
-        $id = (int) $this->input(
+        $id = (int) $this->askValidated(
             message: 'Provide an identifier:',
             rules: ['required', 'integer', 'exists:posts'],
             name: 'id',

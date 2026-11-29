@@ -6,5 +6,5 @@ use Filament\Widgets\Widget;
 
 final class HorizonWidget extends Widget
 {
-    protected static string $view = 'filament::widgets.horizon-widget';
+    protected string $view = 'filament::widgets.horizon-widget';
 }

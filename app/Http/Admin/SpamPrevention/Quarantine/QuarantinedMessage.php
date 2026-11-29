@@ -2,9 +2,9 @@
 
 namespace App\Http\Admin\SpamPrevention\Quarantine;
 
+use Filament\Actions\DeleteAction;
 use Filament\Facades\Filament;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Identity\User;
@@ -15,9 +15,9 @@ final class QuarantinedMessage extends Resource
 {
     protected static ?string $model = QuarantinedMessageReadModel::class;
 
-    protected static ?string $navigationGroup = 'Spam Prevention';
+    protected static string|\UnitEnum|null $navigationGroup = 'Spam Prevention';
 
-    protected static ?string $navigationIcon = 'heroicon-o-inbox';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-inbox';
 
     protected static ?int $navigationSort = 4;
 
@@ -40,7 +40,7 @@ final class QuarantinedMessage extends Resource
             TextColumn::make('quarantined_at')
                 ->label('Quarantined At')
                 ->dateTime(timezone: $user->timezone),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make()->color('success'),
             Execute::make(),
         ]);

@@ -8,14 +8,14 @@ use RuntimeException;
 
 final readonly class DetectorResolverUsingInflection implements DetectorResolver
 {
-    private const string NAMESPACE = 'PreventingSpam\\';
+    private const string NAMESPACE_PREFIX = 'PreventingSpam\\';
     private const string SUFFIX = 'Detector';
 
     public function __construct(private Container $container) {}
 
     public function resolve(PotentialSpam $command): Detector
     {
-        $detector = self::NAMESPACE . class_basename($command) . self::SUFFIX;
+        $detector = self::NAMESPACE_PREFIX . class_basename($command) . self::SUFFIX;
 
         if (! class_exists($detector)) {
             throw new RuntimeException("The detector '{$detector}' does not exist. Did you make a typo or forget to add it?");

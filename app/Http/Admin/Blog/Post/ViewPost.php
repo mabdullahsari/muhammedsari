@@ -2,7 +2,7 @@
 
 namespace App\Http\Admin\Blog\Post;
 
-use Filament\Tables\Actions\Action;
+use Filament\Actions\Action;
 use Illuminate\Support\Facades\URL;
 
 final class ViewPost extends Action
@@ -16,7 +16,7 @@ final class ViewPost extends Action
     {
         parent::setUp();
 
-        $this->color('white');
+        $this->color('gray');
 
         $this->icon('heroicon-s-eye');
 

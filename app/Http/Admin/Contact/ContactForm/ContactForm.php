@@ -2,9 +2,9 @@
 
 namespace App\Http\Admin\Contact\ContactForm;
 
+use Filament\Actions\DeleteAction;
 use Filament\Facades\Filament;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Identity\User;
@@ -14,9 +14,9 @@ final class ContactForm extends Resource
 {
     protected static ?string $model = \Contacting\ContactForm::class;
 
-    protected static ?string $navigationGroup = 'Contact';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contact';
 
-    protected static ?string $navigationIcon = 'heroicon-o-at-symbol';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-at-symbol';
 
     protected static ?int $navigationSort = 2;
 
@@ -36,7 +36,7 @@ final class ContactForm extends Resource
             TextColumn::make('created_at')
                 ->label('Submitted At')
                 ->dateTime(timezone: $user->timezone),
-        ])->actions([
+        ])->recordActions([
             Reply::make(),
             DeleteAction::make(),
         ]);

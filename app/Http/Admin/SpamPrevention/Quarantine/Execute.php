@@ -2,7 +2,7 @@
 
 namespace App\Http\Admin\SpamPrevention\Quarantine;
 
-use Filament\Tables\Actions\Action;
+use Filament\Actions\Action;
 use Illuminate\Support\Facades\Bus;
 use PreventingSpam\Contract\ExecuteAnyway;
 
