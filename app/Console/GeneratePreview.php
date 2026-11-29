@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use Illuminate\Console\Command;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 use Previewing\Contract\Preview;
 use Previewing\Contract\Previewer;
@@ -17,7 +18,7 @@ final class GeneratePreview extends Command
 
     public function handle(Previewer $preview): int
     {
-        $text = $this->input(
+        $text = $this->askValidated(
             message: 'Provide some text:',
             rules: ['required', 'string', 'min:2', 'max:100'],
             name: 'text',
@@ -36,6 +37,6 @@ final class GeneratePreview extends Command
     {
         $path = self::FOLDER . DIRECTORY_SEPARATOR . $slug . '.' . $preview->extension();
 
-        $this->laravel['files']->put($this->laravel->publicPath($path), $preview->image);
+        $this->laravel->make(Filesystem::class)->put($this->laravel->publicPath($path), $preview->image);
     }
 }

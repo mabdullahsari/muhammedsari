@@ -4,6 +4,7 @@ namespace Blogging;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
+use Webmozart\Assert\Assert;
 
 /**
  * @method PostFactory hasTags(int $amount)
@@ -16,7 +17,7 @@ final class PostFactory extends Factory
     {
         return [
             'author_id' => 1,
-            'slug' => static fn (array $attributes) => Str::slug($attributes['title']),
+            'slug' => static fn (array $attributes) => Str::slug(Assert::string($attributes['title'])),
             'title' => $this->faker->unique()->words(5, true),
             'body' => '',
             'summary' => '',

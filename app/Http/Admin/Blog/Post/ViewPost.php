@@ -2,7 +2,8 @@
 
 namespace App\Http\Admin\Blog\Post;
 
-use Filament\Tables\Actions\Action;
+use Blogging\Post;
+use Filament\Actions\Action;
 use Illuminate\Support\Facades\URL;
 
 final class ViewPost extends Action
@@ -16,12 +17,12 @@ final class ViewPost extends Action
     {
         parent::setUp();
 
-        $this->color('white');
+        $this->color('gray');
 
         $this->icon('heroicon-s-eye');
 
         $this->label('View');
 
-        $this->url(fn ($record) => URL::to($record->slug), true);
+        $this->url(fn (Post $record) => URL::to($record->slug), true);
     }
 }

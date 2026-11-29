@@ -2,7 +2,8 @@
 
 namespace App\Http\Admin\Contact\ContactForm;
 
-use Filament\Tables\Actions\Action;
+use Contacting\ContactForm;
+use Filament\Actions\Action;
 
 final class Reply extends Action
 {
@@ -17,6 +18,6 @@ final class Reply extends Action
 
         $this->icon('heroicon-m-arrow-uturn-left');
 
-        $this->url(fn ($record) => "mailto:{$record->email}");
+        $this->url(fn (ContactForm $record) => "mailto:{$record->email}");
     }
 }

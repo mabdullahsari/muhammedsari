@@ -2,9 +2,9 @@
 
 namespace App\Http\Admin\SpamPrevention\Quarantine;
 
+use Filament\Actions\DeleteAction;
 use Filament\Facades\Filament;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Identity\User;
@@ -15,9 +15,9 @@ final class QuarantinedMessage extends Resource
 {
     protected static ?string $model = QuarantinedMessageReadModel::class;
 
-    protected static ?string $navigationGroup = 'Spam Prevention';
+    protected static string|\UnitEnum|null $navigationGroup = 'Spam Prevention';
 
-    protected static ?string $navigationIcon = 'heroicon-o-inbox';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-inbox';
 
     protected static ?int $navigationSort = 4;
 
@@ -31,16 +31,16 @@ final class QuarantinedMessage extends Resource
         return $table->columns([
             TextColumn::make('id')
                 ->label('')
-                ->formatStateUsing(fn ($record) => "#{$record->id}"),
+                ->formatStateUsing(fn (QuarantinedMessageReadModel $record) => "#{$record->id}"),
             TextColumn::make('detection_method'),
             TextColumn::make('message_value')
                 ->label('message')
-                ->formatStateUsing(fn ($record) => Str::limit($record->message_value, 25))
-                ->tooltip(fn ($record) => $record->message_type),
+                ->formatStateUsing(fn (QuarantinedMessageReadModel $record) => Str::limit($record->message_value, 25))
+                ->tooltip(fn (QuarantinedMessageReadModel $record) => $record->message_type),
             TextColumn::make('quarantined_at')
                 ->label('Quarantined At')
                 ->dateTime(timezone: $user->timezone),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make()->color('success'),
             Execute::make(),
         ]);

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
  */
 trait WithValidatedInput
 {
-    private function input(string $message, array $rules, string $name): string
+    private function askValidated(string $message, array $rules, string $name): string
     {
         /** @var string $input */
         $input = $this->ask($message);
@@ -24,6 +24,6 @@ trait WithValidatedInput
             $this->error("⛔️ {$error}");
         }
 
-        return $this->input($message, $rules, $name);
+        return $this->askValidated($message, $rules, $name);
     }
 }

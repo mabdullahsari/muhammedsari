@@ -4,8 +4,10 @@ namespace SharedKernel;
 
 trait RecordsEvents
 {
+    /** @var list<object> */
     private array $pendingEvents = [];
 
+    /** @return list<object> */
     public function flushEvents(): array
     {
         $events = $this->pendingEvents;

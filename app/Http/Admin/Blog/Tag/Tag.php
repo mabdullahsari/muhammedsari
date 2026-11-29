@@ -2,11 +2,12 @@
 
 namespace App\Http\Admin\Blog\Tag;
 
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
@@ -15,23 +16,23 @@ final class Tag extends Resource
 {
     protected static ?string $model = \Blogging\Tag::class;
 
-    protected static ?string $navigationGroup = 'Blog';
+    protected static string|\UnitEnum|null $navigationGroup = 'Blog';
 
-    protected static ?string $navigationIcon = 'heroicon-o-tag';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
     protected static ?int $navigationSort = 1;
 
     protected static ?string $slug = 'blog/tags';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema([
+        return $schema->components([
             TextInput::make('name')
-                ->reactive()
+                ->live()
                 ->required()
-                ->afterStateUpdated(fn ($record, $set, $state) => ! $record && $set('slug', Str::slug($state))),
+                ->afterStateUpdated(fn (?\Blogging\Tag $record, Set $set, ?string $state) => ! $record && $set('slug', Str::slug((string) $state))),
             TextInput::make('slug')
-                ->disabled(static fn ($record) => $record instanceof Tag)
+                ->disabled(static fn (?\Blogging\Tag $record) => $record instanceof \Blogging\Tag)
                 ->required()
                 ->unique(ignorable: static fn ($record) => $record),
         ]);
@@ -45,7 +46,7 @@ final class Tag extends Resource
             TextColumn::make('posts_count')
                 ->label('# Posts')
                 ->counts('posts'),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make(),
             EditAction::make(),
         ]);

@@ -6,6 +6,7 @@ use Symfony\Component\Process\Process;
 
 final readonly class Sqlite3DatabaseDumper implements DatabaseDumper
 {
+    /** @param array<string> $tables */
     public function __construct(
         private string $database,
         private array $tables,

@@ -43,9 +43,9 @@ final class QueueServiceProvider extends ServiceProvider
 
     private function registerQueueConnectors(): void
     {
-        $this->callAfterResolving(QueueManager::class, function ($manager) {
+        $this->callAfterResolving(QueueManager::class, function (QueueManager $manager) {
             $manager->addConnector('redis', function () {
-                return new RedisConnector($this->app['redis']);
+                return new RedisConnector($this->app->make(\Illuminate\Contracts\Redis\Factory::class));
             });
         });
     }

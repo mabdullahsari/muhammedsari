@@ -45,6 +45,7 @@ final class TweetBuilder
         return $that;
     }
 
+    /** @param array<string>|string $tags */
     public function useHashtags(array|string $tags): self
     {
         $that = clone $this;

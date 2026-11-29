@@ -18,10 +18,10 @@ final class PreviewingServiceProvider extends ServiceProvider
         $this->app
             ->when(PreviewerUsingBrowsershot::class)
             ->needs('$host')
-            ->give(fn () => str_replace('https://', '', $this->app['config']['app.url']));
+            ->give(fn () => str_replace('https://', '', config()->string('app.url')));
 
         $this->app->extend(Previewer::class,
-            fn (Previewer $next) => new CachedPreviewer($next, $this->app['cache.store']->tags(self::NAME))
+            fn (Previewer $next) => new CachedPreviewer($next, $this->app->make(\Illuminate\Cache\Repository::class)->tags(self::NAME))
         );
     }
 }

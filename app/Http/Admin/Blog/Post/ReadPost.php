@@ -2,6 +2,7 @@
 
 namespace App\Http\Admin\Blog\Post;
 
+use Blogging\Post;
 use Filament\Actions\Action;
 use Illuminate\Support\Facades\URL;
 
@@ -20,6 +21,6 @@ final class ReadPost extends Action
 
         $this->icon('heroicon-m-arrow-top-right-on-square');
 
-        $this->url(fn () => URL::to($this->livewire->record->slug), true);
+        $this->url(fn (Post $record) => URL::to($record->slug), true);
     }
 }

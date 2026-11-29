@@ -3,14 +3,15 @@
 namespace App\Http\Admin\Blog\Post;
 
 use Blogging\PostState;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -22,40 +23,40 @@ final class Post extends Resource
 {
     protected static ?string $model = \Blogging\Post::class;
 
-    protected static ?string $navigationGroup = 'Blog';
+    protected static string|\UnitEnum|null $navigationGroup = 'Blog';
 
-    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-newspaper';
 
     protected static ?int $navigationSort = 0;
 
     protected static ?string $slug = 'blog/posts';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema([
+        return $schema->components([
             TextInput::make('title')
                 ->columnSpan(['default' => 2, 'lg' => 1])
-                ->reactive()
+                ->live()
                 ->debounce()
                 ->required()
-                ->afterStateUpdated(fn ($record, $set, $state) => ! $record?->isPublished() && $set('slug', Str::slug($state))),
+                ->afterStateUpdated(fn (?\Blogging\Post $record, Set $set, ?string $state) => ! $record?->isPublished() && $set('slug', Str::slug((string) $state))),
             TextInput::make('slug')
                 ->columnSpan(['default' => 2, 'lg' => 1])
-                ->disabled(static fn ($record) => $record?->isPublished())
+                ->disabled(static fn (?\Blogging\Post $record) => $record?->isPublished())
                 ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
                 ->required()
                 ->unique(ignorable: static fn ($record) => $record),
             MarkdownEditor::make('body')
-                ->required(fn ($record) => $record?->isPublished())
+                ->required(fn (?\Blogging\Post $record) => $record?->isPublished())
                 ->default('')
                 ->columnSpan(2),
             TextInput::make('summary')
-                ->required(fn ($record) => $record?->isPublished())
+                ->required(fn (?\Blogging\Post $record) => $record?->isPublished())
                 ->default('')
                 ->columnSpan(2)
                 ->maxLength(255),
             CheckboxList::make('tags')
-                ->required(fn ($record) => $record?->isPublished())
+                ->required(fn (?\Blogging\Post $record) => $record?->isPublished())
                 ->relationship('tags', 'name'),
         ]);
     }
@@ -68,22 +69,23 @@ final class Post extends Resource
         return $table->columns([
             TextColumn::make('id')->label('#'),
             TextColumn::make('title')->searchable(),
-            TextColumn::make('state')->badge()->colors([
-                'primary' => static fn ($state) => PostState::Draft->equals($state),
-                'success' => static fn ($state) => PostState::Published->equals($state),
-            ]),
+            TextColumn::make('state')->badge()->color(static fn (PostState $state) => match (true) {
+                PostState::Draft->equals($state) => 'primary',
+                PostState::Published->equals($state) => 'success',
+                default => null,
+            }),
             TextColumn::make('created_at')
                 ->label('Created on')
                 ->sortable()
                 ->dateTime('F jS, Y', $user->timezone),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make(),
-            PublishBlogPost::make()->visible(fn ($record) => $record->isPublishable()),
+            PublishBlogPost::make()->visible(fn (\Blogging\Post $record) => $record->isPublishable()),
             ViewPost::make(),
             EditAction::make(),
         ])->filters([
-            SelectFilter::make('state')->options(array_flip(PostState::toArray())),
-        ])->defaultSort('created_at', 'desc');
+            SelectFilter::make('state')->options(array_column(PostState::cases(), 'name', 'value')),
+        ])->deferFilters(false)->defaultSort('created_at', 'desc');
     }
 
     public static function getEloquentQuery(): Builder

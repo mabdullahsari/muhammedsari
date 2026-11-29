@@ -2,12 +2,12 @@
 
 namespace App\Http\Admin\Schedule\Publication;
 
+use Filament\Actions\DeleteAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Identity\User;
@@ -17,20 +17,20 @@ final class Publication extends Resource
 {
     protected static ?string $model = \Scheduling\Publication::class;
 
-    protected static ?string $navigationGroup = 'Schedule';
+    protected static string|\UnitEnum|null $navigationGroup = 'Schedule';
 
-    protected static ?string $navigationIcon = 'heroicon-o-clock';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clock';
 
     protected static ?int $navigationSort = 3;
 
     protected static ?string $slug = 'schedule/publications';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
         /** @var User $user */
         $user = Filament::auth()->user();
 
-        return $form->schema([
+        return $schema->components([
             Select::make('post_id')->relationship('post', 'title', static function (Builder $query) {
                 $query->where('state', 'draft')->whereDoesntHave('publication');
             })->required(),
@@ -51,7 +51,7 @@ final class Publication extends Resource
             TextColumn::make('publish_at')
                 ->dateTime(timezone: $user->timezone)
                 ->label('Publish At'),
-        ])->actions([
+        ])->recordActions([
             DeleteAction::make()->modalHeading('Delete scheduled publication'),
         ]);
     }
