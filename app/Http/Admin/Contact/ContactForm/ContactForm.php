@@ -29,10 +29,10 @@ final class ContactForm extends Resource
 
         return $table->columns([
             TextColumn::make('name')
-                ->tooltip(fn ($record) => "{$record->email} - {$record->ip_address}"),
+                ->tooltip(fn (\Contacting\ContactForm $record) => "{$record->email} - {$record->ip_address}"),
             TextColumn::make('message')
-                ->formatStateUsing(fn ($record) => Str::limit($record->message, 50))
-                ->tooltip(fn ($record) => $record->message),
+                ->formatStateUsing(fn (\Contacting\ContactForm $record) => Str::limit($record->message, 50))
+                ->tooltip(fn (\Contacting\ContactForm $record) => $record->message),
             TextColumn::make('created_at')
                 ->label('Submitted At')
                 ->dateTime(timezone: $user->timezone),

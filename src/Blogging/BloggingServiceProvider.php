@@ -12,6 +12,7 @@ use Blogging\Contract\PublishPost;
 use Blogging\Integration\PublishingSubscriber;
 use Illuminate\Contracts\Auth\Access\Gate;
 use Illuminate\Contracts\Bus\Dispatcher;
+use Illuminate\Contracts\Events\Dispatcher as Events;
 use Illuminate\Support\AggregateServiceProvider;
 
 final class BloggingServiceProvider extends AggregateServiceProvider
@@ -22,7 +23,7 @@ final class BloggingServiceProvider extends AggregateServiceProvider
 
     public function boot(): void
     {
-        $this->app['events']->subscribe(PublishingSubscriber::class);
+        $this->app->make(Events::class)->subscribe(PublishingSubscriber::class);
 
         Post::observe(PostObserver::class);
     }

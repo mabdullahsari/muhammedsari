@@ -6,6 +6,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -29,9 +30,9 @@ final class Tag extends Resource
             TextInput::make('name')
                 ->live()
                 ->required()
-                ->afterStateUpdated(fn ($record, $set, $state) => ! $record && $set('slug', Str::slug($state))),
+                ->afterStateUpdated(fn (?\Blogging\Tag $record, Set $set, ?string $state) => ! $record && $set('slug', Str::slug((string) $state))),
             TextInput::make('slug')
-                ->disabled(static fn ($record) => $record instanceof Tag)
+                ->disabled(static fn (?\Blogging\Tag $record) => $record instanceof \Blogging\Tag)
                 ->required()
                 ->unique(ignorable: static fn ($record) => $record),
         ]);

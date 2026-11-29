@@ -19,6 +19,6 @@ final readonly class SQLiteFeedProvider implements FeedProvider
             ->where('state', 'published')
             ->join('identity_users', 'identity_users.id', '=', 'author_id')
             ->get(['email', 'first_name', 'last_name', 'slug', 'summary', 'title', 'updated_at'])
-            ->transform($this->mapper); // @phpstan-ignore-line
+            ->transform($this->mapper); // @phpstan-ignore argument.type (query rows are untyped stdClass)
     }
 }

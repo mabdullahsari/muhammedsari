@@ -27,7 +27,7 @@ final class AdminPanelProvider extends PanelProvider
             ->authMiddleware([Authenticate::class])
             ->colors(['primary' => Color::Amber])
             ->default()
-            ->id($path = $this->app['config']['filament.path'])
+            ->id($path = config()->string('filament.path'))
             ->login()
             ->middleware(['web', DisableBladeIconComponents::class, DispatchServingFilamentEvent::class])
             ->pages([Dashboard::class])

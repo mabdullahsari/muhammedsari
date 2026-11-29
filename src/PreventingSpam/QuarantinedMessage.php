@@ -8,6 +8,9 @@ use PreventingSpam\Contract\MessageQuarantined;
 use SharedKernel\RecordsEvents;
 use Webmozart\Assert\Assert;
 
+/**
+ * @phpstan-type Row array{id: int, detection_method: string, message_type: string, message_value: string, quarantined_at: string}
+ */
 final class QuarantinedMessage
 {
     use RecordsEvents;
@@ -22,6 +25,7 @@ final class QuarantinedMessage
 
     private function __construct() {}
 
+    /** @param Row $data */
     public static function fromDatabase(array $data): self
     {
         $model = new self();

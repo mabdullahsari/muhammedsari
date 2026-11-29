@@ -5,6 +5,7 @@ namespace App\Http\Admin\SpamPrevention\Quarantine;
 use Filament\Actions\Action;
 use Illuminate\Support\Facades\Bus;
 use PreventingSpam\Contract\ExecuteAnyway;
+use PreventingSpam\QuarantinedMessageReadModel;
 
 final class Execute extends Action
 {
@@ -23,7 +24,7 @@ final class Execute extends Action
 
         $this->color('danger');
 
-        $this->action(function ($record) {
+        $this->action(function (QuarantinedMessageReadModel $record) {
             Bus::dispatch(new ExecuteAnyway($record->id));
         });
     }

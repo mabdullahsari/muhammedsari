@@ -11,6 +11,7 @@ final class Navigation extends Component
 {
     public const string NAME = 'navigation';
 
+    /** @var list<array{name: string, path: string}> */
     private static array $items = [];
 
     public function __construct(

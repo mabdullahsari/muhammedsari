@@ -5,13 +5,13 @@ namespace Publishing\RSS;
 use Carbon\CarbonImmutable;
 use Publishing\UrlGenerator;
 use Spatie\Feed\FeedItem;
-use stdClass;
 
 final readonly class FeedItemMapper
 {
     public function __construct(private UrlGenerator $url) {}
 
-    public function __invoke(stdClass $post): FeedItem
+    /** @param object{email: string, first_name: string, last_name: string, slug: string, summary: string, title: string, updated_at: string} $post */
+    public function __invoke(object $post): FeedItem
     {
         return FeedItem::create()
             ->authorEmail($post->email)

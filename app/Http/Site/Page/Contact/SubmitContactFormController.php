@@ -19,6 +19,7 @@ final readonly class SubmitContactFormController
 
     public function __invoke(Request $request): RedirectResponse
     {
+        /** @var array{email: string, message: string, name: string} $input */
         $input = $this->validator->make($request->all(), [
             'email' => ['required', 'email:rfc,dns', 'min:2', 'max:255'],
             'message' => ['required', 'string', 'min:10', 'max:1000'],

@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 final readonly class StripTrailingSlash
 {
+    /** @param Closure(Request): Response $next */
     public function handle(Request $request, Closure $next): Response
     {
         $path = $request->getPathInfo();

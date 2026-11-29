@@ -12,6 +12,7 @@ final readonly class SendTweetAboutNewPost implements ShouldQueue
 {
     use Dispatchable;
 
+    /** @param array<string> $tags */
     public function __construct(private int $id, private string $slug, private array $tags, private string $title) {}
 
     public function handle(Dispatcher $events, Twitter $twitter, UrlGenerator $url): void

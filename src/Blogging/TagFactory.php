@@ -3,6 +3,7 @@
 namespace Blogging;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Webmozart\Assert\Assert;
 
 final class TagFactory extends Factory
 {
@@ -12,7 +13,7 @@ final class TagFactory extends Factory
     {
         return [
             'name' => $this->faker->word(),
-            'slug' => static fn (array $attributes) => strtolower($attributes['name']),
+            'slug' => static fn (array $attributes) => strtolower(Assert::string($attributes['name'])),
         ];
     }
 }

@@ -31,12 +31,12 @@ final class QuarantinedMessage extends Resource
         return $table->columns([
             TextColumn::make('id')
                 ->label('')
-                ->formatStateUsing(fn ($record) => "#{$record->id}"),
+                ->formatStateUsing(fn (QuarantinedMessageReadModel $record) => "#{$record->id}"),
             TextColumn::make('detection_method'),
             TextColumn::make('message_value')
                 ->label('message')
-                ->formatStateUsing(fn ($record) => Str::limit($record->message_value, 25))
-                ->tooltip(fn ($record) => $record->message_type),
+                ->formatStateUsing(fn (QuarantinedMessageReadModel $record) => Str::limit($record->message_value, 25))
+                ->tooltip(fn (QuarantinedMessageReadModel $record) => $record->message_type),
             TextColumn::make('quarantined_at')
                 ->label('Quarantined At')
                 ->dateTime(timezone: $user->timezone),

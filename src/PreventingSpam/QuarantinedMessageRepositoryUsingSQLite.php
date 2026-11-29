@@ -4,7 +4,11 @@ namespace PreventingSpam;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\SQLiteConnection;
+use Webmozart\Assert\Assert;
 
+/**
+ * @phpstan-import-type Row from QuarantinedMessage
+ */
 final readonly class QuarantinedMessageRepositoryUsingSQLite implements QuarantinedMessageRepository
 {
     public const string TABLE = 'preventing_spam_quarantined_messages';
@@ -20,12 +24,19 @@ final readonly class QuarantinedMessageRepositoryUsingSQLite implements Quaranti
             throw CouldNotFindQuarantinedMessage::withId($id);
         }
 
-        return QuarantinedMessage::fromDatabase((array) $record);
+        /** @var Row $row */
+        $row = (array) $record;
+
+        return QuarantinedMessage::fromDatabase($row);
     }
 
     public function nextIdentity(): QuarantinedMessageId
     {
-        return QuarantinedMessageId::fromInt($this->newQuery()->max('id') + 1);
+        $max = $this->newQuery()->max('id');
+
+        Assert::nullOrInteger($max);
+
+        return QuarantinedMessageId::fromInt(($max ?? 0) + 1);
     }
 
     public function save(QuarantinedMessage $message): void

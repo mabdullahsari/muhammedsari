@@ -6,6 +6,7 @@ final readonly class MultiAnalyzer extends Analyzer
 {
     public const string NAME = 'chain';
 
+    /** @param array<Analyzer> $analyzers */
     private function __construct(private array $analyzers) {}
 
     public static function chain(Analyzer ...$analyzers): self

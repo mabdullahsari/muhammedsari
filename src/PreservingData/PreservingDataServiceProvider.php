@@ -28,7 +28,7 @@ final class PreservingDataServiceProvider extends ServiceProvider
     private function createDatabaseDumper(): DatabaseDumper
     {
         return $this->app->isProduction()
-            ? new Sqlite3DatabaseDumper($this->app['config']['database.connections.sqlite.database'], self::TABLES)
+            ? new Sqlite3DatabaseDumper(config()->string('database.connections.sqlite.database'), self::TABLES)
             : new EmptyDatabaseDumper();
     }
 

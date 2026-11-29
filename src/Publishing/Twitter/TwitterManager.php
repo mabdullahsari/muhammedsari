@@ -35,6 +35,7 @@ final class TwitterManager extends Manager implements Twitter
         $config = $this->config->get('publishing.twitter.oauth2');
 
         Assert::isArray($config);
+        Assert::allString($config);
 
         return new TwitterOAuth2(
             $config['consumer_key'],
